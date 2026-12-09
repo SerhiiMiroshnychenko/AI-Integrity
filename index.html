@@ -395,7 +395,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 .cs-meter-val.bad { color: var(--red); }
 .cs-meter-val.warn { color: var(--accent); }
 
-/* Дивергентна шкала точності: від −30 п.п. до +30 п.п. із центром «0 (без ШІ)» */
+/* Дивергентна шкала точності: від −30 в.п. до +30 в.п. із центром «0 (без ШІ)» */
 .div-track { position: relative; height: 22px; border-radius: 11px; background: linear-gradient(90deg, rgba(233, 69, 61, .1) 0 50%, rgba(47, 143, 91, .1) 50% 100%); overflow: hidden; }
 .div-zero { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--navy); z-index: 3; }
 .div-bar { position: absolute; top: 3px; bottom: 3px; left: 50%; width: 0; border-radius: 8px; background: var(--navy); transition: left .55s var(--ease), width .55s var(--ease), background-color .35s; z-index: 2; }
@@ -429,7 +429,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 .jf-left .mech-item h3 { font-size: 26px; margin-bottom: 6px; }
 .jf-left .mech-item p { font-size: 21.5px; line-height: 1.38; }
 
-/* Парні картки контрасту: +40% у межах vs −19 п.п. за межею */
+/* Парні картки контрасту: +40% у межах vs −19 в.п. за межею */
 .jf-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .jf-stat { display: flex; flex-direction: column; justify-content: center; border-radius: 10px; padding: 18px 24px 20px; border-top: 7px solid var(--navy); background: var(--soft); }
 .jf-stat.good { background: #eef6f2; border-top-color: var(--green); }
@@ -866,16 +866,16 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
       <div class="cs-meter">
         <div class="cs-meter-top">
           <span class="cs-meter-lbl">Точність відносно контролю</span>
-          <span class="cs-meter-val" id="cs-acc-val">0 п.п.</span>
+          <span class="cs-meter-val" id="cs-acc-val">0 в.п.</span>
         </div>
         <div class="div-track">
           <div class="div-zero"></div>
           <div class="div-bar" id="cs-acc-bar"></div>
         </div>
         <div class="div-scale">
-          <span>−30 п.п.</span>
+          <span>−30 в.п.</span>
           <b>0 · база без ШІ</b>
-          <span>+30 п.п.</span>
+          <span>+30 в.п.</span>
         </div>
       </div>
 
@@ -900,7 +900,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
         <span id="cs-alert-text">Контрольна група: сумнів запускає власну перевірку</span>
       </div>
       <div class="cs-expl" id="cs-expl">Без підказки ШІ людина спирається на власний аналіз: коли задача викликає сумнів, вмикається Система 2.</div>
-      <div class="cs-note">Дані точності (+25 / −15 п.п.) — за Shaw &amp; Nave (2026), препринт; шкала впевненості схематично ілюструє зафіксований напрямок ефекту.</div>
+      <div class="cs-note">Дані точності (+25 / −15 в.п.) — за Shaw &amp; Nave (2026), препринт; шкала впевненості схематично ілюструє зафіксований напрямок ефекту.</div>
     </div>
   </div>
   <div class="callout" data-step="4">Когнітивна капітуляція — це не помилка моделі, а момент, коли людина перестає перевіряти результат.</div>
@@ -933,7 +933,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
         </div>
         <div class="jf-stat bad">
           <span class="jf-stat-tag">За межею можливостей</span>
-          <div class="jf-stat-num" id="jf-num-bad">−19 п.п.</div>
+          <div class="jf-stat-num" id="jf-num-bad">−19 в.п.</div>
           <p>рідше правильна відповідь, ніж у колег, які працювали без ШІ</p>
         </div>
       </div>
@@ -1009,7 +1009,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
             <rect class="jf-card-bg" x="418" y="156" width="222" height="56" rx="10"/>
             <text class="jf-card-t" x="434" y="180">Задача Б</text>
             <text class="jf-card-s jf-card-q" x="434" y="201">типова бізнес-задача</text>
-            <text class="jf-card-s jf-card-badge" x="434" y="201" fill="#e9453d">за межею · −19 п.п.</text>
+            <text class="jf-card-s jf-card-badge" x="434" y="201" fill="#e9453d">за межею · −19 в.п.</text>
             <circle class="jf-pin-ring" cx="385" cy="184" r="10"/>
             <circle class="jf-pin-core" cx="385" cy="184" r="10"/>
           </g>
@@ -1768,7 +1768,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
         confCol: 'var(--green)',
         alertCls: 'good',
         alert: 'Формується звичка довіряти: ШІ стабільно допомагає',
-        expl: 'Коли підказка моделі правильна, точність зростає на +25 п.п. — перевірка починає здаватися зайвою витратою зусиль.',
+        expl: 'Коли підказка моделі правильна, точність зростає на +25 в.п. — перевірка починає здаватися зайвою витратою зусиль.',
       },
       bad: {
         triTitle: 'Трисистемна модель: обхід власного аналізу',
@@ -1784,7 +1784,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
         confCol: '',
         alertCls: 'bad',
         alert: 'Парадокс капітуляції: точність ↓ падає, а впевненість ↑ зростає',
-        expl: 'За хибної підказки Система 2 не вмикається: точність падає на 15 п.п. нижче бази, а впевненість у відповіді залишається завищеною.',
+        expl: 'За хибної підказки Система 2 не вмикається: точність падає на 15 в.п. нижче бази, а впевненість у відповіді залишається завищеною.',
       },
     };
 
@@ -1792,9 +1792,9 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
     let tw = 0;
     const fmtDelta = (v) => {
       const r = Math.round(v);
-      if (r > 0) return `+${r} п.п.`;
-      if (r < 0) return `−${Math.abs(r)} п.п.`;
-      return '0 п.п.';
+      if (r > 0) return `+${r} в.п.`;
+      if (r < 0) return `−${Math.abs(r)} в.п.`;
+      return '0 в.п.';
     };
 
     function setMode(name, instant = false) {
@@ -1890,7 +1890,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
         const q = Math.min(1, (now - t0) / 650);
         const e = 1 - (1 - q) ** 3;
         numGood.textContent = `+${Math.round(40 * e)}%`;
-        numBad.textContent = `−${Math.round(19 * e)} п.п.`;
+        numBad.textContent = `−${Math.round(19 * e)} в.п.`;
         if (q < 1) raf = requestAnimationFrame(tick);
       };
       raf = requestAnimationFrame(tick);
@@ -1914,7 +1914,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
         if (!instant && prev < 2) countMetrics();
         else {
           numGood.textContent = '+40%';
-          numBad.textContent = '−19 п.п.';
+          numBad.textContent = '−19 в.п.';
         }
       }
       prev = k;

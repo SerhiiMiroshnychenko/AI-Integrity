@@ -420,7 +420,84 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 .cs-expl { margin-top: 8px; font-size: 17.5px; line-height: 1.34; color: var(--text); min-height: 44px; }
 .cs-note { margin-top: auto; padding-top: 6px; font-size: 15px; line-height: 1.3; color: var(--muted); }
 
-/* ---------- Слайд 5: три фільтри верифікації ---------- */
+/* ---------- Слайд 5: нерівна технологічна межа (Harvard & BCG, 2023) ---------- */
+#s-frontier .callout { margin-top: 22px; padding: 16px 32px; font-size: 27px; line-height: 1.36; }
+#s-frontier .callout b { color: var(--accent); }
+.jf-split { display: grid; grid-template-columns: 1fr 770px; grid-template-rows: 584px; gap: 44px; align-items: stretch; }
+.jf-left { display: flex; flex-direction: column; gap: 18px; min-height: 0; }
+.jf-left .mech-item { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 16px 26px; }
+.jf-left .mech-item h3 { font-size: 26px; margin-bottom: 6px; }
+.jf-left .mech-item p { font-size: 21.5px; line-height: 1.38; }
+
+/* Парні картки контрасту: +40% у межах vs −19 п.п. за межею */
+.jf-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.jf-stat { display: flex; flex-direction: column; justify-content: center; border-radius: 10px; padding: 18px 24px 20px; border-top: 7px solid var(--navy); background: var(--soft); }
+.jf-stat.good { background: #eef6f2; border-top-color: var(--green); }
+.jf-stat.bad { background: #fde9dc; border-top-color: var(--red); }
+.jf-stat-tag { font-size: 15px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; margin-bottom: 6px; }
+.jf-stat.good .jf-stat-tag { color: var(--green); }
+.jf-stat.bad .jf-stat-tag { color: var(--red); }
+.jf-stat-num { font-size: 56px; line-height: 1.05; font-weight: 800; font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+.jf-stat.good .jf-stat-num { color: var(--green); }
+.jf-stat.bad .jf-stat-num { color: var(--red); }
+.jf-stat p { font-size: 20px; line-height: 1.34; color: var(--text); }
+
+/* Права панель: інтерактивна карта «нерівної межі» */
+.jf-panel { display: flex; flex-direction: column; min-height: 0; background: var(--soft); border-top: 7px solid var(--accent); border-radius: 10px; padding: 18px 26px 14px; }
+.jf-panel h4 { font-size: 20px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+.jf-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 5px; background: #dde6f2; border-radius: 11px; margin-bottom: 12px; }
+.jf-tab { padding: 8px 12px; border-radius: 8px; font-size: 18px; font-weight: 800; color: var(--navy); transition: background-color .25s, color .25s, box-shadow .25s; }
+.jf-tab:hover:not(.active) { background: rgba(255, 255, 255, .6); }
+.jf-tab.active { color: #fff; background: var(--navy); box-shadow: 0 6px 16px rgba(14, 36, 64, .18); }
+.jf-tab[data-view="reveal"].active { background: var(--red); }
+
+.jf-stage { background: #fff; border: 2px solid var(--soft2); border-radius: 10px; padding: 8px 10px 6px; margin-bottom: 12px; cursor: pointer; transition: border-color .35s, box-shadow .35s; }
+.jf-stage:hover { border-color: #c7d4e5; }
+#s-frontier[data-view="reveal"] .jf-stage { border-color: rgba(233, 69, 61, .4); box-shadow: 0 0 0 4px rgba(233, 69, 61, .08); }
+.jf-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.jf-svg .jf-grid { stroke: rgba(26, 70, 110, .09); stroke-width: 1.5; }
+.jf-svg .jf-axis { stroke: #9fb6d3; stroke-width: 2.5; }
+.jf-svg .jf-axis-lbl { font-size: 14px; font-weight: 700; fill: var(--muted); }
+.jf-svg .jf-same-line { stroke: var(--navy); stroke-width: 2; stroke-dasharray: 6 6; opacity: .55; }
+.jf-svg .jf-same-bg { fill: #eef3fa; stroke: #c7d4e5; stroke-width: 1.5; }
+.jf-svg .jf-same-t { font-size: 13.5px; font-weight: 800; fill: var(--navy); }
+.jf-svg .jf-zone-in { fill: rgba(47, 143, 91, .12); opacity: 0; transition: opacity .65s ease .15s; }
+.jf-svg .jf-zone-out { fill: rgba(233, 69, 61, .1); opacity: 0; transition: opacity .65s ease .15s; }
+.jf-svg .jf-wall { fill: none; stroke: var(--red); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--wlen, 720); stroke-dashoffset: var(--wlen, 720); transition: stroke-dashoffset 1s var(--ease); }
+.jf-svg .jf-zone-lbl { font-size: 14px; font-weight: 800; letter-spacing: .08em; opacity: 0; transition: opacity .5s ease .45s; }
+.jf-svg .jf-zone-lbl.in { fill: var(--green); }
+.jf-svg .jf-zone-lbl.out { fill: var(--red); }
+.jf-svg .jf-dot { fill: #b8c7da; transition: fill .45s ease .25s; }
+.jf-svg .jf-pin-conn { stroke: var(--navy); stroke-width: 2; stroke-dasharray: 4 4; transition: stroke .4s; }
+.jf-svg .jf-pin-ring { fill: none; stroke: var(--navy); stroke-width: 2.5; opacity: 0; }
+.jf-svg .jf-pin-core { fill: var(--navy); stroke: #fff; stroke-width: 3; transition: fill .4s; }
+.jf-svg .jf-card-bg { fill: #f4f7fc; stroke: var(--navy); stroke-width: 2; transition: fill .4s, stroke .4s; }
+.jf-svg .jf-card-t { font-size: 16.5px; font-weight: 800; fill: var(--ink); transition: fill .4s; }
+.jf-svg .jf-card-s { font-size: 13.5px; font-weight: 700; fill: var(--muted); transition: fill .4s; }
+.jf-svg .jf-card-badge { opacity: 0; transition: opacity .45s ease .35s; }
+.jf-svg .jf-card-q { opacity: 1; transition: opacity .3s; }
+
+/* Стан «Показати реальну межу» */
+#s-frontier[data-view="reveal"] .jf-svg .jf-zone-in,
+#s-frontier[data-view="reveal"] .jf-svg .jf-zone-out { opacity: 1; }
+#s-frontier[data-view="reveal"] .jf-svg .jf-wall { stroke-dashoffset: 0; }
+#s-frontier[data-view="reveal"] .jf-svg .jf-zone-lbl { opacity: 1; }
+#s-frontier[data-view="reveal"] .jf-svg .jf-dot.in { fill: rgba(47, 143, 91, .45); }
+#s-frontier[data-view="reveal"] .jf-svg .jf-dot.out { fill: rgba(233, 69, 61, .45); }
+#s-frontier[data-view="reveal"] .jf-svg .jf-pin-a .jf-pin-core { fill: var(--green); }
+#s-frontier[data-view="reveal"] .jf-svg .jf-pin-a .jf-pin-conn { stroke: var(--green); }
+#s-frontier[data-view="reveal"] .jf-svg .jf-pin-a .jf-card-bg { fill: #eef6f2; stroke: var(--green); }
+#s-frontier[data-view="reveal"] .jf-svg .jf-pin-a .jf-card-t { fill: #195937; }
+#s-frontier[data-view="reveal"] .jf-svg .jf-pin-b .jf-pin-core { fill: var(--red); }
+#s-frontier[data-view="reveal"] .jf-svg .jf-pin-b .jf-pin-conn { stroke: var(--red); }
+#s-frontier[data-view="reveal"] .jf-svg .jf-pin-b .jf-card-bg { fill: #fde9dc; stroke: var(--red); }
+#s-frontier[data-view="reveal"] .jf-svg .jf-pin-b .jf-card-t { fill: #9c1f19; }
+#s-frontier[data-view="reveal"] .jf-svg .jf-pin-b .jf-pin-ring { opacity: 1; stroke: var(--red); transform-box: fill-box; transform-origin: center; animation: jf-pulse 1.7s ease-out infinite; }
+#s-frontier[data-view="reveal"] .jf-svg .jf-card-badge { opacity: 1; }
+#s-frontier[data-view="reveal"] .jf-svg .jf-card-q { opacity: 0; }
+@keyframes jf-pulse { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.4); } }
+
+/* ---------- Слайд 6: три фільтри верифікації ---------- */
 .gate-head { font-size: 22px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); margin-bottom: 20px; }
 .gate-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: stretch; }
 .gate-item { position: relative; display: flex; flex-direction: column; background: var(--soft); border-top: 7px solid var(--accent); border-radius: 10px; padding: 24px 30px 28px; }
@@ -461,7 +538,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 .case mark { text-decoration: underline wavy transparent; text-decoration-thickness: 2px; text-underline-offset: 6px; transition: text-decoration-color .5s ease 1.1s; }
 .case.shown mark { text-decoration-color: var(--red); }
 
-/* ---------- Слайд 6: критичне мислення ---------- */
+/* ---------- Слайд 7: критичне мислення ---------- */
 .crit-vs { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
 .crit-card { position: relative; border-radius: 12px; padding: 24px 28px; border-top: 7px solid #9fb6d3; background: var(--soft); }
 .crit-card.bad { background: #fde9dc; border-top-color: var(--red); }
@@ -508,16 +585,16 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 @media (hover: hover) {
   :root { --hover-lift: -6px; --hover-grow: 1.02; }
   [data-step]:not(.shown) { pointer-events: none; }
-  .live-card, .mech-item, .cs-tri-card, .crit-card, .gate-item, .self-card {
+  .live-card, .mech-item, .cs-tri-card, .jf-stat, .crit-card, .gate-item, .self-card {
     transition: opacity .55s ease, transform .55s var(--ease), translate .25s ease, scale .25s ease,
                 background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
   }
-  :is(.live-card, .mech-item, .cs-tri-card, .crit-card, .gate-item, .self-card):hover { translate: 0 var(--hover-lift); scale: var(--hover-grow); }
+  :is(.live-card, .mech-item, .cs-tri-card, .jf-stat, .crit-card, .gate-item, .self-card):hover { translate: 0 var(--hover-lift); scale: var(--hover-grow); }
   .live-card:not(.on):hover .front { background-color: rgba(255, 255, 255, .15); border-color: rgba(255, 255, 255, .36); box-shadow: 0 18px 40px rgba(0, 0, 0, .3); }
   .live-card.on:hover { translate: none; scale: none; }
   :is(.mech-item, .cs-tri-card, .gate-item, .self-card):hover { background-color: #fff; box-shadow: 0 18px 40px rgba(14, 36, 64, .16); }
-  .crit-card.bad:hover { box-shadow: 0 18px 40px rgba(233, 69, 61, .16); }
-  .crit-card.good:hover { box-shadow: 0 18px 40px rgba(47, 143, 91, .16); }
+  :is(.crit-card.bad, .jf-stat.bad):hover { box-shadow: 0 18px 40px rgba(233, 69, 61, .16); }
+  :is(.crit-card.good, .jf-stat.good):hover { box-shadow: 0 18px 40px rgba(47, 143, 91, .16); }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { --hover-lift: 0px; --hover-grow: 1; }
@@ -573,12 +650,12 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   <div class="body">
     <div class="label intro" style="--d:.2s">Всеукраїнський тиждень доброчесності</div>
     <h1 class="intro" style="--d:.35s">Як <span class="pick" data-alts="швидко|легко|ефективно">доброчесно</span> використовувати ШІ:<span>верифікація та критичне мислення</span></h1>
-    <div class="topic-card intro" style="--d:.6s" title="Клік — наступна тема" data-topics="Наживо: два досліди над мовними моделями|Чому мовній моделі не можна вірити на слово|Когнітивна капітуляція: чому ми віримо ШІ|Правило 1: верифікація та фактчекінг|Правило 2: ШІ як помічник, а не заміна">
+    <div class="topic-card intro" style="--d:.6s" title="Клік — наступна тема" data-topics="Наживо: два досліди над мовними моделями|Чому мовній моделі не можна вірити на слово|Когнітивна капітуляція: чому ми віримо ШІ|«Нерівна межа» ШІ: де він підсилює, а де підводить|Правило 1: верифікація та фактчекінг|Правило 2: ШІ як помічник, а не заміна">
       <div class="tc-inner">
-        <div class="tc-face tc-a"><span class="tc-num">01</span><span class="tc-body"><span class="tc-kicker">План виступу · 1 / 5</span><span class="tc-text">Наживо: два досліди над мовними моделями</span></span></div>
+        <div class="tc-face tc-a"><span class="tc-num">01</span><span class="tc-body"><span class="tc-kicker">План виступу · 1 / 6</span><span class="tc-text">Наживо: два досліди над мовними моделями</span></span></div>
         <div class="tc-face tc-b" aria-hidden="true"><span class="tc-num"></span><span class="tc-body"><span class="tc-kicker"></span><span class="tc-text"></span></span></div>
       </div>
-      <div class="tc-segs"><span class="tc-seg"><i></i></span><span class="tc-seg"><i></i></span><span class="tc-seg"><i></i></span><span class="tc-seg"><i></i></span><span class="tc-seg"><i></i></span></div>
+      <div class="tc-segs"><span class="tc-seg"><i></i></span><span class="tc-seg"><i></i></span><span class="tc-seg"><i></i></span><span class="tc-seg"><i></i></span><span class="tc-seg"><i></i></span><span class="tc-seg"><i></i></span></div>
     </div>
     <div class="rule intro" style="--d:.8s"></div>
     <div class="author intro" style="--d:.95s">
@@ -830,7 +907,134 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   <div class="src">Shaw S. D., Nave G. Thinking—Fast, Slow, and Artificial: How AI is Reshaping Human Reasoning and the Rise of Cognitive Surrender. The Wharton School / SSRN, 2026 (препринт · DOI: 10.2139/ssrn.6097646)</div>
 </section>
 
-<!-- Слайд 5: Правило 1 — Верифікація та фактчекінг -->
+<!-- Слайд 5: Нерівна технологічна межа (Harvard & BCG) -->
+<section class="slide" id="s-frontier" data-view="blind">
+  <div class="label">Польовий експеримент · «нерівна межа» ШІ</div>
+  <div class="title">Межа ШІ не підсвічена червоним</div>
+  <div class="rule"></div>
+  <div class="jf-split">
+    <div class="jf-left">
+      <div class="mech-item" data-step="1">
+        <div class="cs-head-row">
+          <h3>Дослідження Harvard та BCG (2023)</h3>
+          <div class="cs-pills">
+            <span class="cs-pill">758 консультантів</span>
+            <span class="cs-pill">GPT-4</span>
+          </div>
+        </div>
+        <p>У польовому експерименті фахівці розв’язували реальні бізнес-задачі з ШІ та без нього. Результат залежав від того, <b>по який бік технологічної межі</b> лежить задача.</p>
+      </div>
+
+      <div class="jf-stats" data-step="2">
+        <div class="jf-stat good">
+          <span class="jf-stat-tag">У межах можливостей ШІ</span>
+          <div class="jf-stat-num" id="jf-num-good">+40%</div>
+          <p>зростання якості роботи в задачах, які моделі по зубах</p>
+        </div>
+        <div class="jf-stat bad">
+          <span class="jf-stat-tag">За межею можливостей</span>
+          <div class="jf-stat-num" id="jf-num-bad">−19 п.п.</div>
+          <p>рідше правильна відповідь, ніж у колег, які працювали без ШІ</p>
+        </div>
+      </div>
+
+      <div class="mech-item accent" data-step="3">
+        <h3>Зовні обидві задачі виглядають однаково</h3>
+        <p>Модель не попереджає про вихід за межу й відповідає <b>однаково переконливо</b>. Досвід не рятує, якщо фахівець <b>«засинає за кермом»</b> і приймає результат без перевірки.</p>
+      </div>
+    </div>
+
+    <div class="jf-panel" data-step="1" id="jf-panel">
+      <h4>Карта «нерівної технологічної межі»</h4>
+      <div class="cs-sub">Перемкніть режим, щоб побачити приховану межу між двома схожими задачами</div>
+      <div class="jf-tabs" role="tablist" aria-label="Відображення межі можливостей ШІ">
+        <button class="jf-tab active" type="button" data-view="blind">Як бачить людина</button>
+        <button class="jf-tab" type="button" data-view="reveal">Показати реальну межу</button>
+      </div>
+
+      <div class="jf-stage" id="jf-stage" title="Клік — перемкнути відображення межі">
+        <svg class="jf-svg" viewBox="0 0 700 288" aria-hidden="true">
+          <!-- Сітка простору задач -->
+          <g class="jf-grid">
+            <line x1="20" y1="64" x2="680" y2="64"/>
+            <line x1="20" y1="126" x2="680" y2="126"/>
+            <line x1="20" y1="188" x2="680" y2="188"/>
+            <line x1="150" y1="16" x2="150" y2="252"/>
+            <line x1="280" y1="16" x2="280" y2="252"/>
+            <line x1="410" y1="16" x2="410" y2="252"/>
+            <line x1="540" y1="16" x2="540" y2="252"/>
+          </g>
+
+          <!-- Зони всередині та за межею (проявляються в режимі reveal) -->
+          <polygon class="jf-zone-in" points="20,16 340,16 405,46 365,68 530,100 455,138 265,178 315,210 445,234 395,252 20,252"/>
+          <polygon class="jf-zone-out" points="340,16 680,16 680,252 395,252 445,234 315,210 265,178 455,138 530,100 365,68 405,46"/>
+
+          <!-- Фонові точки інших задач -->
+          <circle class="jf-dot in" cx="92" cy="76" r="4.5"/>
+          <circle class="jf-dot in" cx="140" cy="156" r="4.5"/>
+          <circle class="jf-dot in" cx="215" cy="212" r="4.5"/>
+          <circle class="jf-dot in" cx="288" cy="58" r="4.5"/>
+          <circle class="jf-dot in" cx="115" cy="196" r="4.5"/>
+          <circle class="jf-dot out" cx="582" cy="72" r="4.5"/>
+          <circle class="jf-dot out" cx="622" cy="126" r="4.5"/>
+          <circle class="jf-dot out" cx="548" cy="230" r="4.5"/>
+          <circle class="jf-dot out" cx="642" cy="218" r="4.5"/>
+          <circle class="jf-dot out" cx="486" cy="48" r="4.5"/>
+
+          <!-- Підписи зон -->
+          <text class="jf-zone-lbl in" x="34" y="238">У МЕЖАХ ШІ</text>
+          <text class="jf-zone-lbl out" x="666" y="42" text-anchor="end">ЗА МЕЖЕЮ ШІ</text>
+
+          <!-- Вертикаль однакової видимої складності -->
+          <line class="jf-same-line" x1="385" y1="36" x2="385" y2="252"/>
+          <rect class="jf-same-bg" x="260" y="10" width="250" height="26" rx="13"/>
+          <text class="jf-same-t" x="385" y="28" text-anchor="middle">Однакова складність на вигляд</text>
+
+          <!-- Нерівна технологічна межа -->
+          <path class="jf-wall" id="jf-wall" d="M 340 16 L 405 46 L 365 68 L 530 100 L 455 138 L 265 178 L 315 210 L 445 234 L 395 252"/>
+
+          <!-- Задача А: усередині виступу межі -->
+          <g class="jf-pin-a">
+            <line class="jf-pin-conn" x1="352" y1="100" x2="385" y2="100"/>
+            <rect class="jf-card-bg" x="150" y="72" width="202" height="56" rx="10"/>
+            <text class="jf-card-t" x="166" y="96">Задача А</text>
+            <text class="jf-card-s jf-card-q" x="166" y="117">типова бізнес-задача</text>
+            <text class="jf-card-s jf-card-badge" x="166" y="117" fill="#2f8f5b">у межах · +40% якості</text>
+            <circle class="jf-pin-core" cx="385" cy="100" r="10"/>
+          </g>
+
+          <!-- Задача Б: на тій самій вертикалі, але за виїмкою межі -->
+          <g class="jf-pin-b">
+            <line class="jf-pin-conn" x1="385" y1="184" x2="418" y2="184"/>
+            <rect class="jf-card-bg" x="418" y="156" width="222" height="56" rx="10"/>
+            <text class="jf-card-t" x="434" y="180">Задача Б</text>
+            <text class="jf-card-s jf-card-q" x="434" y="201">типова бізнес-задача</text>
+            <text class="jf-card-s jf-card-badge" x="434" y="201" fill="#e9453d">за межею · −19 п.п.</text>
+            <circle class="jf-pin-ring" cx="385" cy="184" r="10"/>
+            <circle class="jf-pin-core" cx="385" cy="184" r="10"/>
+          </g>
+
+          <!-- Вісь X -->
+          <line class="jf-axis" x1="20" y1="252" x2="680" y2="252"/>
+          <polyline class="jf-axis" points="670,246 680,252 670,258" fill="none"/>
+          <text class="jf-axis-lbl" x="20" y="276">Простіші задачі</text>
+          <text class="jf-axis-lbl" x="350" y="276" text-anchor="middle">Складність на вигляд</text>
+          <text class="jf-axis-lbl" x="680" y="276" text-anchor="end">Складніші задачі</text>
+        </svg>
+      </div>
+
+      <div class="cs-alert" id="jf-alert">
+        <span class="cs-alert-dot"></span>
+        <span id="jf-alert-text">Без підсвічування межі: задачі А і Б виглядають однаково надійними для ШІ</span>
+      </div>
+      <div class="cs-note">Схематична візуалізація концепції «jagged technological frontier» (Dell’Acqua et al., 2023).</div>
+    </div>
+  </div>
+  <div class="callout" data-step="4">Водорозділ проходить не між «фахівцем» і «не фахівцем». Він проходить між <b>«можу перевірити»</b> і <b>«вірю на слово»</b>.</div>
+  <div class="src">Dell’Acqua F. et al. Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality. Harvard Business School / BCG, 2023 (WP 24-013)</div>
+</section>
+
+<!-- Слайд 6: Правило 1 — Верифікація та фактчекінг -->
 <section class="slide" id="s-verify">
   <div class="label">Правило доброчесності № 1</div>
   <div class="title">Верифікація та фактчекінг</div>
@@ -887,7 +1091,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   <div class="src">Джерело кейсу: Associated Press, 07.10.2025; The Guardian, 06.10.2025</div>
 </section>
 
-<!-- Слайд 6: Правило 2 — Самостійний розвиток і критичне мислення -->
+<!-- Слайд 7: Правило 2 — Самостійний розвиток і критичне мислення -->
 <section class="slide" id="s-crit">
   <div class="label">Правило доброчесності № 2</div>
   <div class="title">ШІ як помічник, а не заміна мислення</div>
@@ -1646,7 +1850,79 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
     setMode('base', true);
   })();
 
-  // ---------- Слайд 6: галочки самоперевірки й підпис; цитата з'являється слово за словом ----------
+  // ---------- Слайд 5: інтерактивна карта «нерівної технологічної межі» (Harvard & BCG, 2023) ----------
+  (() => {
+    const slide = $('#s-frontier');
+    const tabs = $$('.jf-tab', slide);
+    const stage = $('#jf-stage');
+    const wall = $('#jf-wall');
+    const alertBox = $('#jf-alert');
+    const alertText = $('#jf-alert-text');
+    const numGood = $('#jf-num-good');
+    const numBad = $('#jf-num-bad');
+
+    wall.style.setProperty('--wlen', wall.getTotalLength().toFixed(1));
+
+    const VIEWS = {
+      blind: {
+        cls: '',
+        text: 'Без підсвічування межі: задачі А і Б виглядають однаково надійними для ШІ',
+      },
+      reveal: {
+        cls: 'bad',
+        text: 'Нерівна межа: сусідні задачі однакової складності дають протилежний результат',
+      },
+    };
+
+    function setView(view) {
+      const v = VIEWS[view] || VIEWS.blind;
+      slide.dataset.view = view;
+      tabs.forEach((t) => t.classList.toggle('active', t.dataset.view === view));
+      alertBox.className = `cs-alert ${v.cls}`;
+      alertText.textContent = v.text;
+    }
+
+    let raf = 0;
+    function countMetrics() {
+      cancelAnimationFrame(raf);
+      const t0 = performance.now();
+      const tick = (now) => {
+        const q = Math.min(1, (now - t0) / 650);
+        const e = 1 - (1 - q) ** 3;
+        numGood.textContent = `+${Math.round(40 * e)}%`;
+        numBad.textContent = `−${Math.round(19 * e)} п.п.`;
+        if (q < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }
+
+    tabs.forEach((btn) => btn.addEventListener('click', () => {
+      setView(btn.dataset.view);
+      btn.blur();
+    }));
+    stage.addEventListener('click', () => {
+      setView(slide.dataset.view === 'reveal' ? 'blind' : 'reveal');
+    });
+
+    let prev = 0;
+    on(slide, 'step', (e) => {
+      const { step: k, instant } = e.detail;
+      if (k < 2) {
+        setView('blind');
+      } else {
+        setView('reveal');
+        if (!instant && prev < 2) countMetrics();
+        else {
+          numGood.textContent = '+40%';
+          numBad.textContent = '−19 п.п.';
+        }
+      }
+      prev = k;
+    });
+    setView('blind');
+  })();
+
+  // ---------- Слайд 7: галочки самоперевірки й підпис; цитата з'являється слово за словом ----------
   (() => {
     const slide = $('#s-crit');
     const head = $('.self-head', slide);

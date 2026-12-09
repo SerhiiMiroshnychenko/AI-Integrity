@@ -126,7 +126,8 @@ mark { background: none; color: inherit; }
 /* ---------- Титульний слайд ---------- */
 .s-title { padding: 120px 0 0 110px; }
 .s-title .hero { position: absolute; right: 0; top: 0; bottom: 0; width: 1000px; overflow: hidden; }
-.s-title .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, .85) 18%, rgba(255, 255, 255, 0) 52%); z-index: 1; pointer-events: none; }
+/* Перехід від білого до ілюстрації; кінець градієнта згладжено, щоб не було видимої вертикальної межі */
+.s-title .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, .85) 18%, rgba(255, 255, 255, .55) 30%, rgba(255, 255, 255, .27) 41%, rgba(255, 255, 255, .09) 49%, rgba(255, 255, 255, .02) 55%, rgba(255, 255, 255, 0) 60%); z-index: 1; pointer-events: none; }
 .s-title .body { position: relative; z-index: 2; width: 1120px; }
 .s-title .label { font-size: 30px; }
 .s-title h1 { font-size: 80px; line-height: 1.08; font-weight: 800; color: var(--ink); }
@@ -151,7 +152,6 @@ mark { background: none; color: inherit; }
 .s-title .rule { position: relative; overflow: hidden; width: 900px; margin: 54px 0 40px; }
 .s-title .rule::after { content: ''; position: absolute; top: 0; bottom: 0; left: -200px; width: 200px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .95), transparent); animation: shimmer 5s ease-in-out infinite 2s; }
 @keyframes shimmer { 60%, 100% { left: 100%; } }
-@keyframes loop-run { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 .intro { opacity: 0; animation: intro .9s var(--ease) forwards; animation-delay: var(--d, 0s); }
 @keyframes intro { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
 
@@ -170,19 +170,12 @@ mark { background: none; color: inherit; }
 .s-title .hero-art { position: absolute; inset: 0; background: radial-gradient(circle at 72% 45%, #1a466e 0%, #0e2440 72%); overflow: hidden; }
 .s-title .hero-svg { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); width: 780px; height: 780px; opacity: .95; overflow: visible; }
 .hero-svg .pz { transition: transform .8s cubic-bezier(.2, .7, .3, 1); }
-.hero-svg .bob { animation: bob 7s ease-in-out infinite; animation-delay: var(--bd, 0s); }
-@keyframes bob { 50% { transform: translateY(-12px); } }
 .hero-svg .orbit { fill: none; stroke: rgba(159, 182, 211, .28); stroke-width: 2; stroke-dasharray: 8 10; }
 .hero-svg .orbit.o2 { animation: orbit-spin 60s linear infinite reverse; transform-origin: 440px 390px; }
 .hero-svg .orbit.o1 { animation: orbit-spin 90s linear infinite; transform-origin: 440px 390px; }
 @keyframes orbit-spin { to { transform: rotate(360deg); } }
-.hero-svg .pulse-ring { fill: none; stroke: var(--accent); stroke-width: 4; stroke-dasharray: 28 72; animation: loop-run 6s linear infinite; }
-.hero-svg .token-pill { fill: rgba(255, 255, 255, .08); stroke: rgba(159, 182, 211, .35); stroke-width: 1.5; }
-.hero-svg .token-pill.hot { fill: rgba(242, 107, 33, .22); stroke: var(--accent); stroke-width: 2.5; animation: hot-pulse 3s ease-in-out infinite; }
-@keyframes hot-pulse { 50% { fill: rgba(242, 107, 33, .38); } }
-.hero-svg text { fill: #d6e1ef; font-weight: 700; }
-.hero-svg text.hot-t { fill: #fff; font-weight: 800; }
-.hero-svg .radar { transform-origin: 440px 390px; animation: orbit-spin 4.5s linear infinite; }
+/* Сузір'я, промінь-сканер, твердження й лупа — на одному полотні (див. «Промінь шукає, лупа перевіряє» у скрипті) */
+.s-title .hero-scene { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .s-title .author { border-left: 6px solid var(--accent); padding-left: 24px; }
 .s-title .author b { display: block; font-size: 38px; margin-bottom: 8px; }
 .s-title .author p { font-size: 23px; line-height: 1.45; color: var(--text); }
@@ -608,43 +601,14 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 <section class="slide s-title" id="s-title">
   <div class="hero intro" style="--d:.1s">
     <div class="hero-art">
-      <canvas class="net" data-rgb="159, 182, 211" data-n="55"></canvas>
       <svg class="hero-svg" viewBox="0 0 780 780" aria-hidden="true">
         <g class="pz" data-depth="6">
           <circle class="orbit o1" cx="440" cy="390" r="275"/>
           <circle class="orbit o2" cx="440" cy="390" r="190"/>
-          <circle class="pulse-ring" pathLength="100" cx="440" cy="390" r="275"/>
-        </g>
-        <g class="pz" data-depth="26"><g class="bob" style="--bd:0s"><g transform="translate(318, 128)">
-          <rect class="token-pill" x="0" y="0" width="244" height="50" rx="25"/>
-          <text x="122" y="32" font-size="20" text-anchor="middle">правдоподібність</text>
-        </g></g></g>
-        <g class="pz" data-depth="34"><g class="bob" style="--bd:-2s"><g transform="translate(500, 247)">
-          <rect class="token-pill hot" x="0" y="0" width="256" height="56" rx="28"/>
-          <text class="hot-t" x="128" y="36" font-size="22" text-anchor="middle">факт чи шаблон?</text>
-        </g></g></g>
-        <g class="pz" data-depth="22"><g class="bob" style="--bd:-4s"><g transform="translate(498, 484)">
-          <rect class="token-pill" x="0" y="0" width="232" height="50" rx="25"/>
-          <text x="116" y="32" font-size="20" text-anchor="middle">впевнений тон</text>
-        </g></g></g>
-        <g class="pz" data-depth="30"><g class="bob" style="--bd:-5.5s"><g transform="translate(286, 598)">
-          <rect class="token-pill" x="0" y="0" width="274" height="50" rx="25"/>
-          <text x="137" y="32" font-size="20" text-anchor="middle">ймовірності токенів</text>
-        </g></g></g>
-        <g class="pz" data-depth="12">
-          <circle cx="440" cy="390" r="112" fill="#0e2440" stroke="#f26b21" stroke-width="5"/>
-          <defs>
-            <linearGradient id="radar-g" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0" stop-color="#f26b21" stop-opacity="0"/>
-              <stop offset="1" stop-color="#f26b21" stop-opacity=".45"/>
-            </linearGradient>
-          </defs>
-          <path class="radar" d="M440 390 L440 282 A108 108 0 0 1 533 336 Z" fill="url(#radar-g)"/>
-          <circle cx="430" cy="380" r="34" fill="none" stroke="#fff" stroke-width="4.5"/>
-          <line x1="455" y1="405" x2="486" y2="436" stroke="#f26b21" stroke-width="6" stroke-linecap="round"/>
-          <polyline points="416,380 426,390 446,368" fill="none" stroke="#f26b21" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
         </g>
       </svg>
+      <!-- Тексти тверджень редагуються тут (через «|»); data-hot — номер виділеного помаранчевим -->
+      <canvas class="hero-scene" aria-hidden="true" data-claims="правдоподібність|факт чи шаблон?|впевнений тон|ймовірності токенів" data-hot="2"></canvas>
     </div>
   </div>
   <div class="body">
@@ -1406,6 +1370,498 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
     on(slide, 'enter', () => { active = true; markSegs(); schedule(); });
     on(slide, 'leave', () => { active = false; clearTimeout(tcTimer); });
 
+    // ---------- Права ілюстрація: «Промінь шукає, лупа перевіряє» ----------
+    // Усе, що рухається в центрі, малюється на одному полотні: так промінь запалює вузли сузір'я, а лупа справді збільшує те, що під нею.
+    // Цикл: промінь від сканера обходить сузір'я → влучає у твердження й зупиняється → лупа вилітає з гнізда вздовж променя,
+    // збільшує твердження й ставить ✓ → повертається, і промінь іде далі. Коли перевірено всі чотири, промінь робить
+    // один вільний оберт, позначки знімаються, і все починається знову.
+    const scene = (() => {
+      const cv = $('.hero-scene', slide);
+      const ctx = cv.getContext('2d');
+      const TAU = Math.PI * 2;
+      const W = 1000;                  // розмір .hero
+      const H = 1080;
+      const FONT = getComputedStyle(document.body).fontFamily;
+      const HUB = { x: 620, y: 540, r: 112, depth: 12 };   // сканер — той самий диск із лупою, що й раніше
+      const BEAM_R = 560;              // довжина променя
+      const BEAM_W = 0.95;             // ширина світлового шлейфу, рад (≈55°)
+      const SPEED = TAU / 6.5;         // пошук: повний оберт за 6,5 с без зупинок
+      const T = { lock: 0.55, out: 0.9, look: 1.9, back: 0.85 };   // тривалість фаз перевірки, с
+      const LENS = 34;                 // радіус лупи в гнізді (як у значку)
+      const GROW = 1.25;               // у польоті радіус зростає до LENS × (1 + GROW)
+      const MAG = 1.8;                 // збільшення під лупою
+      const SPOTS = [                  // центри тверджень, глибина паралаксу, зсув фази погойдування (с)
+        { cx: 620, cy: 303, depth: 26, bob: 0 },
+        { cx: 808, cy: 425, depth: 34, bob: -2 },
+        { cx: 794, cy: 659, depth: 22, bob: -4 },
+        { cx: 603, cy: 773, depth: 30, bob: -5.5 },
+      ];
+      const norm = (a) => ((a % TAU) + TAU) % TAU;
+      const lerp = (a, b, p) => a + (b - a) * p;
+      const inOut = (p) => (p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2);
+      const outCubic = (p) => 1 - (1 - p) ** 3;
+      const outBack = (p) => 1 + 2.70158 * (p - 1) ** 3 + 1.70158 * (p - 1) ** 2;
+      const hot = +cv.dataset.hot - 1;
+      const chips = cv.dataset.claims.split('|').map((text, i) => ({
+        ...SPOTS[i], text, hot: i === hot, w: 0, h: i === hot ? 56 : 50, done: false, badge: 0, lock: 0, flash: 0,
+      }));
+      const chipFont = (c) => `${c.hot ? 800 : 700} ${c.hot ? 22 : 20}px ${FONT}`;
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Той самий фон, що в .hero-art: його «бачить» лупа під собою
+      const bg = ctx.createRadialGradient(720, 486, 0, 720, 486, 933);
+      bg.addColorStop(0, '#1a466e');
+      bg.addColorStop(0.72, '#0e2440');
+      bg.addColorStop(1, '#0e2440');
+
+      const par = { x: 0, y: 0, tx: 0, ty: 0 };
+      const lens = { x: 0, y: 0, s: 1, a: Math.PI / 4 };   // центр, масштаб і напрям ручки
+      const from = { x: 0, y: 0 };
+      let nodes = [];
+      let pings = [];
+      let sprite = null;
+      let k = 1;
+      let raf = 0;
+      let last = 0;
+      let now = 0;
+      let theta = norm(200 * Math.PI / 180);
+      let mode = 'scan';               // scan → lock → out → look → back → scan
+      let mt = 0;                      // час у поточній фазі, с
+      let target = null;
+      let free = 0;                    // залишок вільного оберту, рад
+      let dockCheck = 1;               // прогрес малювання ✓ у гнізді
+
+      const off = (depth) => ({ x: par.x * depth * 2, y: par.y * depth * 2 });
+      const hubPos = () => { const o = off(HUB.depth); return { x: HUB.x + o.x, y: HUB.y + o.y }; };
+      function box(c) {
+        const o = off(c.depth);
+        const bob = -6 * (1 - Math.cos(TAU * (((now / 1000 - c.bob) / 7) % 1)));
+        return { x: c.cx - c.w / 2 + o.x, y: c.cy - c.h / 2 + bob + o.y, w: c.w, h: c.h };
+      }
+      const mid = (c) => { const b = box(c); return { x: b.x + b.w / 2, y: b.y + b.h / 2 }; };
+      const angleTo = (c) => { const h = hubPos(); const m = mid(c); return norm(Math.atan2(m.y - h.y, m.x - h.x)); };
+      const turn = (a, b, p) => a + ((((b - a) % TAU) + TAU * 1.5) % TAU - Math.PI) * p;   // поворот найкоротшим шляхом
+      const DOCK_A = Math.PI / 4;      // ручка лупи в гнізді дивиться вниз-праворуч, як у значку
+      // Захоплений промінь закінчується на твердженні, а не проходить крізь нього
+      function reach(h) {
+        if (mode === 'scan' || !target) return BEAM_R;
+        const m = mid(target);
+        return Math.hypot(m.x - h.x, m.y - h.y) - target.h / 2 + 4;
+      }
+
+      function size() {
+        k = pxRatio(cv);
+        cv.width = Math.round(W * k);
+        cv.height = Math.round(H * k);
+        chips.forEach((c) => { ctx.font = chipFont(c); c.w = Math.round(ctx.measureText(c.text).width) + 56; });
+        // Промінь: світлий конус з яскравим переднім краєм; малюється один раз, далі лише обертається
+        const S = Math.ceil(BEAM_R * 2 * k);
+        sprite = document.createElement('canvas');
+        sprite.width = S;
+        sprite.height = S;
+        const b = sprite.getContext('2d');
+        b.setTransform(S / (BEAM_R * 2), 0, 0, S / (BEAM_R * 2), 0, 0);
+        const c0 = BEAM_R;
+        const f = BEAM_W / TAU;
+        if (b.createConicGradient) {
+          const g = b.createConicGradient(-BEAM_W, c0, c0);
+          g.addColorStop(0, 'rgba(242, 107, 33, 0)');
+          g.addColorStop(f * 0.45, 'rgba(242, 107, 33, .1)');
+          g.addColorStop(f * 0.75, 'rgba(242, 107, 33, .25)');
+          g.addColorStop(f * 0.93, 'rgba(255, 160, 95, .55)');
+          g.addColorStop(f, 'rgba(255, 210, 175, .85)');
+          g.addColorStop(1, 'rgba(255, 210, 175, 0)');
+          b.fillStyle = g;
+          b.beginPath(); b.moveTo(c0, c0); b.arc(c0, c0, BEAM_R, -BEAM_W, 0); b.closePath(); b.fill();
+        } else {
+          for (let i = 0; i < 40; i += 1) {
+            b.fillStyle = `rgba(255, 150, 85, ${0.004 + 0.04 * (i / 40) ** 3})`;
+            b.beginPath(); b.moveTo(c0, c0); b.arc(c0, c0, BEAM_R, -BEAM_W * (1 - i / 40), 0); b.closePath(); b.fill();
+          }
+        }
+        b.globalCompositeOperation = 'destination-in';
+        const r = b.createRadialGradient(c0, c0, 0, c0, c0, BEAM_R);
+        r.addColorStop(0, '#000');
+        r.addColorStop(0.5, 'rgba(0, 0, 0, .88)');
+        r.addColorStop(0.8, 'rgba(0, 0, 0, .4)');
+        r.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        b.fillStyle = r;
+        b.fillRect(0, 0, BEAM_R * 2, BEAM_R * 2);
+      }
+      function seed() {
+        nodes = Array.from({ length: 55 }, (_, i) => ({
+          x: Math.random() * W, y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5,
+          hot: i % 7 === 0, ph: Math.random() * TAU, heat: 0,
+        }));
+      }
+
+      function update(dt) {
+        const f = dt * 60;
+        const follow = Math.min(1, dt * 4.5);
+        par.x += (par.tx - par.x) * follow;
+        par.y += (par.ty - par.y) * follow;
+        const h = hubPos();
+        nodes.forEach((n) => {
+          n.x += n.vx * f;
+          n.y += n.vy * f;
+          if (n.x < 0 || n.x > W) n.vx *= -1;
+          if (n.y < 0 || n.y > H) n.vy *= -1;
+          n.heat *= Math.exp(-dt / 0.75);
+        });
+        const inBeam = (n, width) => {
+          const d = Math.hypot(n.x - h.x, n.y - h.y);
+          return d > HUB.r && d < BEAM_R * 0.9 && norm(theta - Math.atan2(n.y - h.y, n.x - h.x)) <= width;
+        };
+        mt += dt;
+        if (mode === 'scan') {
+          const swept = SPEED * dt;
+          theta = norm(theta + swept);
+          nodes.forEach((n) => { if (inBeam(n, swept + 0.02)) n.heat = 1; });
+          for (const c of chips) {
+            if (norm(theta - angleTo(c)) > swept) continue;
+            c.flash = 1;
+            if (c.done || free > 0) continue;
+            target = c;               // знайдено твердження: промінь зупиняється на ньому
+            mode = 'lock';
+            mt = 0;
+            theta = angleTo(c);
+            pings.push(now);
+            break;
+          }
+          if (free > 0) {
+            free -= swept;
+            if (free <= 0) chips.forEach((c) => { c.done = false; });
+          }
+        } else {
+          theta = angleTo(target);    // промінь тримає ціль, навіть коли вона погойдується
+          nodes.forEach((n) => { if (inBeam(n, 0.06)) n.heat = Math.max(n.heat, 0.85); });
+          if (mode === 'lock' && mt >= T.lock) { mode = 'out'; mt = 0; }
+          else if (mode === 'out' && mt >= T.out) { mode = 'look'; mt = 0; }
+          else if (mode === 'look') {
+            if (!target.done && mt >= T.look * 0.45) target.done = true;
+            if (mt >= T.look) { mode = 'back'; mt = 0; from.x = lens.x; from.y = lens.y; }
+          } else if (mode === 'back' && mt >= T.back) {
+            mode = 'scan';
+            mt = 0;
+            target = null;
+            dockCheck = 0;
+            if (chips.every((c) => c.done)) free = TAU;
+          }
+        }
+        chips.forEach((c) => {
+          const held = c === target && mode !== 'back';                      // рамка захоплення
+          const lit = c === target && (mode === 'lock' || mode === 'out');    // підсвітка; під лупою — спокійний вигляд
+          c.flash = lit ? 1 : c.flash * Math.exp(-dt / 0.45);
+          c.lock = Math.min(1, Math.max(0, c.lock + (held ? dt / 0.3 : -dt / 0.3)));
+          c.badge = Math.min(1, Math.max(0, c.badge + (c.done ? dt / 0.45 : -dt / 0.3)));
+        });
+        dockCheck = Math.min(1, dockCheck + dt / 0.45);
+        // Лупа: у гнізді, у польоті вздовж променя або над твердженням. Ручка в дорозі розвертається
+        // вздовж променя, тож сканер, промінь, лупа й ручка шикуються в одну лінію.
+        const dock = { x: h.x - 10, y: h.y - 10 };
+        if (mode === 'out') {
+          const p = inOut(Math.min(1, mt / T.out));
+          const m = mid(target);
+          lens.x = lerp(dock.x, m.x, p);
+          lens.y = lerp(dock.y, m.y, p);
+          lens.s = 1 + GROW * p;
+          lens.a = turn(DOCK_A, theta, p);
+        } else if (mode === 'look') {
+          const m = mid(target);
+          lens.x = m.x + 6 * Math.sin(mt * 2.1);
+          lens.y = m.y + 3 * Math.sin(mt * 2.9);
+          lens.s = 1 + GROW;
+          lens.a = theta;
+        } else if (mode === 'back') {
+          const p = inOut(Math.min(1, mt / T.back));
+          lens.x = lerp(from.x, dock.x, p);
+          lens.y = lerp(from.y, dock.y, p);
+          lens.s = 1 + GROW * (1 - p);
+          lens.a = turn(theta, DOCK_A, p);
+        } else {
+          lens.x = dock.x;
+          lens.y = dock.y;
+          lens.s = 1;
+          lens.a = DOCK_A;
+        }
+      }
+
+      function rr(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+      function drawNet(t) {
+        ctx.lineWidth = 1.3;
+        ctx.lineCap = 'butt';
+        for (let i = 0; i < nodes.length; i += 1) {
+          const a = nodes[i];
+          for (let j = i + 1; j < nodes.length; j += 1) {
+            const b = nodes[j];
+            const d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d >= 180) continue;
+            const q = 1 - d / 180;
+            const e = Math.max(a.heat, b.heat);
+            ctx.strokeStyle = e > 0.03
+              ? `rgba(${(159 + 96 * e) | 0}, ${(182 - 52 * e) | 0}, ${(211 - 151 * e) | 0}, ${q * (0.45 + 0.5 * e)})`
+              : `rgba(159, 182, 211, ${q * 0.45})`;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        nodes.forEach((n) => {
+          if (n.heat > 0.03) {
+            ctx.fillStyle = `rgba(255, 140, 60, ${0.3 * n.heat})`;
+            ctx.beginPath(); ctx.arc(n.x, n.y, 4 + 10 * n.heat, 0, TAU); ctx.fill();
+          }
+          const r = n.hot ? 4.5 + Math.sin(t / 500 + n.ph) * 1.8 : 3 + 1.6 * n.heat;
+          ctx.fillStyle = n.hot ? 'rgba(242, 107, 33, .95)'
+            : n.heat > 0.03 ? `rgba(${(159 + 96 * n.heat) | 0}, ${(182 + 30 * n.heat) | 0}, ${(211 - 30 * n.heat) | 0}, .95)` : 'rgba(159, 182, 211, .9)';
+          ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, TAU); ctx.fill();
+        });
+      }
+      function drawBeam(h, alpha, maxR = BEAM_R) {
+        ctx.save();
+        if (maxR < BEAM_R) { ctx.beginPath(); ctx.arc(h.x, h.y, maxR, 0, TAU); ctx.clip(); }
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = alpha;
+        ctx.translate(h.x, h.y);
+        ctx.rotate(theta);
+        ctx.drawImage(sprite, -BEAM_R, -BEAM_R, BEAM_R * 2, BEAM_R * 2);
+        ctx.restore();
+      }
+      function drawEdge(h, held, maxR, impact) {   // передній край променя: м'яке сяйво + яскрава лінія
+        const ex = Math.cos(theta);
+        const ey = Math.sin(theta);
+        const x0 = h.x + ex * (HUB.r + 4);
+        const y0 = h.y + ey * (HUB.r + 4);
+        const len = held ? maxR : BEAM_R * 0.82;
+        const x1 = h.x + ex * len;
+        const y1 = h.y + ey * len;
+        const g = ctx.createLinearGradient(x0, y0, x1, y1);
+        g.addColorStop(0, 'rgba(255, 225, 200, 1)');
+        g.addColorStop(0.5, 'rgba(255, 140, 70, .9)');
+        g.addColorStop(1, `rgba(242, 107, 33, ${held ? 0.95 : 0})`);
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = g;
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = 0.35;
+        ctx.lineWidth = 16;
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+        ctx.lineWidth = held ? 4.5 : 3;
+        ctx.shadowColor = 'rgba(242, 107, 33, .9)';
+        ctx.shadowBlur = 14 * k;
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+        if (held) {                      // точка влучання у твердження (тихіше, коли лупа вже над ним)
+          const r = ctx.createRadialGradient(x1, y1, 0, x1, y1, 30);
+          r.addColorStop(0, 'rgba(255, 220, 190, .95)');
+          r.addColorStop(0.3, 'rgba(242, 107, 33, .55)');
+          r.addColorStop(1, 'rgba(242, 107, 33, 0)');
+          ctx.shadowBlur = 0;
+          ctx.globalAlpha = impact;
+          ctx.fillStyle = r;
+          ctx.beginPath(); ctx.arc(x1, y1, 30, 0, TAU); ctx.fill();
+        }
+        ctx.restore();
+      }
+      function drawPings(h) {
+        pings = pings.filter((t0) => now - t0 < 900);
+        pings.forEach((t0) => {
+          const p = (now - t0) / 900;
+          ctx.strokeStyle = `rgba(242, 107, 33, ${0.7 * (1 - p)})`;
+          ctx.lineWidth = 1 + 3 * (1 - p);
+          ctx.beginPath(); ctx.arc(h.x, h.y, HUB.r + 170 * outCubic(p), 0, TAU); ctx.stroke();
+        });
+      }
+      function drawHub(h) {
+        ctx.beginPath(); ctx.arc(h.x, h.y, HUB.r, 0, TAU);
+        ctx.fillStyle = '#0e2440';
+        ctx.fill();
+        ctx.save();
+        ctx.clip();
+        drawBeam(h, 0.85);             // той самий промінь видно й усередині сканера
+        ctx.restore();
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#f26b21';
+        ctx.beginPath(); ctx.arc(h.x, h.y, HUB.r, 0, TAU); ctx.stroke();
+      }
+      function drawFrame(x, y, s, a) { // оправа лупи: біле кільце й помаранчева ручка під кутом a, як у значку
+        const R = LENS * s;
+        const ux = Math.cos(a) * R;
+        const uy = Math.sin(a) * R;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#f26b21';
+        ctx.lineWidth = 6 * Math.sqrt(s);
+        ctx.beginPath(); ctx.moveTo(x + ux * 1.04, y + uy * 1.04); ctx.lineTo(x + ux * 2.33, y + uy * 2.33); ctx.stroke();
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 4.5 * Math.sqrt(s);
+        ctx.beginPath(); ctx.arc(x, y, R, 0, TAU); ctx.stroke();
+      }
+      function drawDock(h) {
+        const x = h.x - 10;
+        const y = h.y - 10;
+        if (mode === 'scan' || mode === 'lock') {
+          drawFrame(x, y, 1, DOCK_A);
+          if (dockCheck > 0.02) {
+            ctx.strokeStyle = '#f26b21';
+            ctx.lineWidth = 4.5;
+            ctx.lineJoin = 'round';
+            ctx.setLineDash([44 * dockCheck, 44]);
+            ctx.beginPath(); ctx.moveTo(x - 14, y); ctx.lineTo(x - 4, y + 10); ctx.lineTo(x + 16, y - 12); ctx.stroke();
+            ctx.setLineDash([]);
+          }
+        } else {                       // лупа в дорозі: у гнізді лишається пунктирний слід
+          ctx.setLineDash([5, 7]);
+          ctx.strokeStyle = 'rgba(159, 182, 211, .55)';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(x, y, LENS, 0, TAU); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      }
+      function drawChip(c, t) {
+        const b = box(c);
+        const fl = c.flash;
+        rr(b.x, b.y, b.w, b.h, b.h / 2);
+        if (c.hot) {
+          const pulse = 0.5 - 0.5 * Math.cos(TAU * t / 3000);
+          ctx.fillStyle = `rgba(242, 107, 33, ${0.22 + 0.16 * pulse + 0.25 * fl})`;
+          ctx.fill();
+          ctx.lineWidth = 2.5 + fl;
+          ctx.strokeStyle = `rgb(255, ${(107 + 90 * fl) | 0}, ${(33 + 120 * fl) | 0})`;
+        } else {
+          ctx.fillStyle = `rgba(255, 255, 255, ${0.08 + 0.07 * fl})`;
+          ctx.fill();
+          ctx.lineWidth = 1.5 + 1.5 * fl;
+          ctx.strokeStyle = `rgba(${(159 + 83 * fl) | 0}, ${(182 - 75 * fl) | 0}, ${(211 - 178 * fl) | 0}, ${0.35 + 0.65 * fl})`;
+        }
+        ctx.stroke();
+        ctx.font = chipFont(c);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = c.hot ? '#fff' : `rgb(${(214 + 41 * fl) | 0}, ${(225 + 30 * fl) | 0}, ${(239 + 16 * fl) | 0})`;
+        ctx.fillText(c.text, b.x + b.w / 2, b.y + b.h / 2 + 1);
+      }
+      function drawBadge(c) {          // ✓ «перевірено» на твердженні
+        if (c.badge < 0.02) return;
+        const b = box(c);
+        const s = c.done ? outBack(c.badge) : c.badge;
+        const x = b.x + b.w - 14;
+        const y = b.y + 1;
+        ctx.fillStyle = '#2f8f5b';
+        ctx.strokeStyle = '#0e2440';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(x, y, 14 * s, 0, TAU); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 3 * s;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath(); ctx.moveTo(x - 6 * s, y); ctx.lineTo(x - 1.5 * s, y + 4.5 * s); ctx.lineTo(x + 6.5 * s, y - 5 * s); ctx.stroke();
+      }
+      function drawBrackets(c) {       // рамка захоплення цілі
+        if (c.lock < 0.02) return;
+        const e = outCubic(c.lock);
+        const b = box(c);
+        const o = 9 + 22 * (1 - e);
+        const L = 16;
+        const x0 = b.x - o;
+        const y0 = b.y - o;
+        const x1 = b.x + b.w + o;
+        const y1 = b.y + b.h + o;
+        ctx.strokeStyle = `rgba(242, 107, 33, ${e})`;
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(x0, y0 + L); ctx.lineTo(x0, y0); ctx.lineTo(x0 + L, y0);
+        ctx.moveTo(x1 - L, y0); ctx.lineTo(x1, y0); ctx.lineTo(x1, y0 + L);
+        ctx.moveTo(x1, y1 - L); ctx.lineTo(x1, y1); ctx.lineTo(x1 - L, y1);
+        ctx.moveTo(x0 + L, y1); ctx.lineTo(x0, y1); ctx.lineTo(x0, y1 - L);
+        ctx.stroke();
+      }
+      function drawScene(t, magnified) {
+        const h = hubPos();
+        const held = mode !== 'scan' && target ? 1 : 0;   // промінь тримає знайдене твердження
+        const maxR = reach(h);
+        drawNet(t);
+        drawBeam(h, held ? 0.6 : 1, maxR);
+        drawEdge(h, held, maxR, mode === 'lock' || mode === 'out' ? 1 : 0.3);
+        if (!magnified) drawPings(h);
+        drawHub(h);
+        drawDock(h);
+        chips.forEach((c) => drawChip(c, t));
+        chips.forEach(drawBadge);
+        if (!magnified) chips.forEach(drawBrackets);
+      }
+      function drawLens(t) {           // лупа в польоті: усередині — та сама сцена, збільшена в MAG разів
+        if (mode === 'scan' || mode === 'lock') return;
+        const R = LENS * lens.s;
+        const lw = 4.5 * Math.sqrt(lens.s);
+        ctx.save();
+        ctx.beginPath(); ctx.arc(lens.x, lens.y, R - lw / 2, 0, TAU); ctx.clip();
+        ctx.fillStyle = bg;
+        ctx.fillRect(lens.x - R, lens.y - R, R * 2, R * 2);
+        ctx.translate(lens.x, lens.y);
+        ctx.scale(MAG, MAG);
+        ctx.translate(-lens.x, -lens.y);
+        drawScene(t, true);
+        ctx.restore();
+        const g = ctx.createRadialGradient(lens.x - R * 0.4, lens.y - R * 0.45, 0, lens.x - R * 0.4, lens.y - R * 0.45, R * 1.25);
+        g.addColorStop(0, 'rgba(255, 255, 255, .22)');
+        g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(lens.x, lens.y, R, 0, TAU); ctx.fill();
+        drawFrame(lens.x, lens.y, lens.s, lens.a);
+      }
+      function render(t) {
+        ctx.setTransform(k, 0, 0, k, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        drawScene(t, false);
+        drawLens(t);
+      }
+      function frame(t) {
+        const dt = last ? Math.min(0.05, (t - last) / 1000) : 0;
+        last = t;
+        now = t;
+        update(dt);
+        render(t);
+        raf = requestAnimationFrame(frame);
+      }
+      return {
+        start() {
+          if (raf) return;
+          size();
+          if (!nodes.length) seed();
+          if (target) theta = norm(angleTo(target) - 0.15);   // перервану перевірку промінь почне знову
+          mode = 'scan';
+          mt = 0;
+          target = null;
+          last = 0;
+          dockCheck = 1;
+          chips.forEach((c) => { c.lock = 0; c.flash = 0; });
+          if (still) {                 // без анімацій: один статичний кадр, промінь спрямовано на головне питання
+            now = performance.now();
+            theta = norm(angleTo(chips[hot]) + 0.01);
+            update(0);
+            render(now);
+            return;
+          }
+          raf = requestAnimationFrame(frame);
+        },
+        stop() { cancelAnimationFrame(raf); raf = 0; },
+        resize() { if (raf) size(); },
+        pointer(dx, dy) { par.tx = dx; par.ty = dy; },
+      };
+    })();
+    on(slide, 'enter', () => scene.start());
+    on(slide, 'leave', () => scene.stop());
+    window.addEventListener('resize', () => scene.resize());
+
     // Паралакс: шари ілюстрації ледь зміщуються за курсором
     const layers = $$('.pz', slide);
     slide.addEventListener('mousemove', (e) => {
@@ -1413,8 +1869,12 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
       const dx = (e.clientX - r.left) / r.width - 0.5;
       const dy = (e.clientY - r.top) / r.height - 0.5;
       layers.forEach((g) => { g.style.transform = `translate(${dx * g.dataset.depth * 2}px, ${dy * g.dataset.depth * 2}px)`; });
+      scene.pointer(dx, dy);
     });
-    slide.addEventListener('mouseleave', () => layers.forEach((g) => { g.style.transform = ''; }));
+    slide.addEventListener('mouseleave', () => {
+      layers.forEach((g) => { g.style.transform = ''; });
+      scene.pointer(0, 0);
+    });
   })();
 
   // ---------- Слайд 2: промпти «друкуються», картки перевертаються ----------
